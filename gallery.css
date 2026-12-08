@@ -1,0 +1,68 @@
+/* ===== 3D эргэлддэг галерей ===== */
+.gallery-page main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background: radial-gradient(circle at center, #2a1550 0%, #07050f 70%);
+    overflow: hidden;
+    padding-bottom: 40px;
+}
+
+.gallery-page h1 {
+    /* гарчгийг дээш, цэсний доор тулгана */
+    margin: 0 0 20px;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 5;
+}
+
+.box {
+    /* Картын өргөн: дэлгэцийн хэмжээнд тааруулж томорно (хамгийн ихдээ 460px) */
+    --w: clamp(200px, min(30vw, 40vh), 460px);
+    margin: auto 0; /* үлдсэн зайн голд байрлана */
+    position: relative;
+    width: var(--w);
+    height: calc(var(--w) * 1.4);
+    transform-style: preserve-3d;
+    animation: spin 25s linear infinite;
+}
+
+.box:hover {
+    animation-play-state: paused;
+}
+
+.box span {
+    position: absolute;
+    inset: 0;
+    transform-origin: center;
+    transform-style: preserve-3d;
+    /* 5 зураг → 360 / 5 = 72 градус */
+    transform: rotateY(calc(var(--i) * 72deg)) translateZ(calc(var(--w) * 1.3));
+    -webkit-box-reflect: below 5px linear-gradient(transparent, transparent, rgba(0, 0, 0, 0.3));
+}
+
+.box span img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid rgba(245, 197, 66, 0.6);
+    transition: 0.4s;
+}
+
+.box span:hover img {
+    transform: scale(1.08);
+    border-color: #f5c542;
+}
+
+@keyframes spin {
+    from { transform: perspective(2600px) rotateY(0deg); }
+    to   { transform: perspective(2600px) rotateY(360deg); }
+}
+
+@media (max-width: 768px) {
+    .box { --w: 42vw; }
+    .gallery-page h1 { margin-bottom: 10px; }
+}
